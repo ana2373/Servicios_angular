@@ -1,0 +1,25 @@
+<h2>Ejercicio 1 - Promise: Buscar Usuario</h2>
+<p>Simula una petición HTTP con Promise usando <code>setTimeout</code> de 2 segundos.</p>
+
+<div class="botones">
+  <button (click)="buscarUsuario(1)">Buscar Usuario 1</button>
+  <button (click)="buscarUsuario(2)">Buscar Usuario 2</button>
+  <button (click)="buscarUsuario(3)">Buscar Usuario 3</button>
+</div>
+
+@if (cargando) {
+  <p class="cargando">Cargando...</p>
+}
+
+@if (usuario) {
+  <div class="resultado">
+    <h3>Usuario encontrado:</h3>
+    <p><strong>ID:</strong> {{ usuario.id }}</p>
+    <p><strong>Nombre:</strong> {{ usuario.nombre }}</p>
+    <p><strong>Correo:</strong> {{ usuario.correo }}</p>
+  </div>
+}
+
+@if (error) {
+  <p class="error">{{ error }}</p>
+}

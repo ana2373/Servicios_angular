@@ -1,0 +1,30 @@
+<h2>Ejercicio 7 - Promise: Formulario de contacto</h2>
+<p>Envía un mensaje de contacto y muestra la confirmación.</p>
+
+<form (ngSubmit)="enviar()">
+  <div class="campo">
+    <label for="mensaje">Mensaje:</label>
+    <textarea
+      id="mensaje"
+      [(ngModel)]="mensaje"
+      name="mensaje"
+      rows="4"
+      placeholder="Escribe tu mensaje aquí..."
+    ></textarea>
+  </div>
+  <button type="submit" [disabled]="cargando">Enviar mensaje</button>
+</form>
+
+@if (cargando) {
+  <p class="cargando">Enviando...</p>
+}
+
+@if (respuesta) {
+  <div class="respuesta">
+    <p>{{ respuesta }}</p>
+  </div>
+}
+
+@if (error) {
+  <p class="error">{{ error }}</p>
+}

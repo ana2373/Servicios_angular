@@ -1,0 +1,31 @@
+<h2>Ejercicio 6 - Búsqueda de usuario en tiempo real</h2>
+<p>Escribe un ID y se buscará el usuario automáticamente.</p>
+
+<div class="campo">
+  <label for="idUsuario">ID del usuario:</label>
+  <input
+    id="idUsuario"
+    type="number"
+    [(ngModel)]="usuarioId"
+    (input)="buscar()"
+    placeholder="Ej: 1"
+    min="1"
+  />
+</div>
+
+@if (cargando) {
+  <p class="cargando">Buscando usuario...</p>
+}
+
+@if (usuario) {
+  <div class="resultado">
+    <h3>Usuario encontrado:</h3>
+    <p><strong>ID:</strong> {{ usuario.id }}</p>
+    <p><strong>Nombre:</strong> {{ usuario.nombre }}</p>
+    <p><strong>Correo:</strong> {{ usuario.correo }}</p>
+  </div>
+}
+
+@if (error) {
+  <p class="error">{{ error }}</p>
+}

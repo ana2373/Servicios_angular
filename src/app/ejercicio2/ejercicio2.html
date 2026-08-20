@@ -1,0 +1,21 @@
+<h2>Ejercicio 2 - Observable: Catálogo de Productos</h2>
+<p>Se suscribe a un Observable que devuelve una lista de productos.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nombre</th>
+      <th>Precio</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (producto of productos; track producto.id) {
+      <tr>
+        <td>{{ producto.id }}</td>
+        <td>{{ producto.nombre }}</td>
+        <td>{{ producto.precio | number }} $</td>
+      </tr>
+    }
+  </tbody>
+</table>

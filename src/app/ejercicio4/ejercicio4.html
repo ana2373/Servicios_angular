@@ -1,0 +1,12 @@
+<h2>Ejercicio 4 - Observable: Mensajes periódicos</h2>
+<p>Emite un mensaje nuevo cada 3 segundos y los muestra como lista acumulada.</p>
+
+<ul>
+  @for (mensaje of mensajes; track $index) {
+    <li>{{ mensaje }}</li>
+  }
+</ul>
+
+@if (mensajes.length === 0) {
+  <p class="esperando">Esperando mensajes...</p>
+}

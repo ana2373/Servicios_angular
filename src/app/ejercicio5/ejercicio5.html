@@ -1,0 +1,18 @@
+<h2>Ejercicio 5 - Promise: Enviar mensaje predefinido</h2>
+<p>Al pulsar un botón se envía un mensaje y se muestra la confirmación.</p>
+
+<div class="botones">
+  @for (msg of mensajesPredefinidos; track $index) {
+    <button (click)="enviar(msg)">{{ msg }}</button>
+  }
+</div>
+
+@if (cargando) {
+  <p class="cargando">Enviando mensaje...</p>
+}
+
+@if (respuesta) {
+  <div class="respuesta">
+    <p>{{ respuesta }}</p>
+  </div>
+}

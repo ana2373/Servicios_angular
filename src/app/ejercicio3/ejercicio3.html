@@ -1,0 +1,12 @@
+<h2>Ejercicio 3 - Observable: Notificaciones en tiempo real</h2>
+<p>Emite una notificación nueva cada 2 segundos.</p>
+
+<ul>
+  @for (notificacion of notificaciones; track $index) {
+    <li>{{ notificacion }}</li>
+  }
+</ul>
+
+@if (notificaciones.length === 0) {
+  <p class="esperando">Esperando notificaciones...</p>
+}
